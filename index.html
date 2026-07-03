@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <style>  
+            body {
+        font-family: "Comic Sans MS", "Comic Sans", cursive;
+        text-align: center;
+        background-color: #00FFFF;
+        color: #FFFF00;
+
+    }
+
+    .robux-buttons {
+        display: flex;
+        justify-content: center;
+        padding: 10px 5px;
+
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    .robux-select {
+        width: 250px;
+        height: 125px;
+        margin-left: 10px;
+        margin-right: 10px;
+        margin-top: -5px;
+        margin-bottom: 10px;
+        background-color: #FF00FF;
+        border-radius: 10px;
+        border: none;
+        color: #FFFF00;
+        font-size: 50px;
+        font-weight: 900;
+        cursor: pointer;
+        pointer-events: auto;
+    }
+
+    .robux-select:hover {
+        background-color: #8B008B;
+    }
+
+    .bold {
+        font-weight: 900;
+    }
+
+    dialog {
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        position: fixed; 
+
+    }
+
+    #modal-img {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+    </style>    
+    </head>
+    <body>
+        <audio autoplay loop id="sound">
+            <source src="./sound.mp3" type="audio/mp3">
+        </audio>
+        <h1>FREE ROBUX GENERATOR!!!</h1>
+        <h2>This is a <span class="bold">COMPLETELY REAL</span> robux generator that will give you as many robux as your heart desires!</h2>
+        <p>Choose your desired amount of robux below:</p>
+        <div class="robux-buttons">
+            <button class="robux-select" onclick="playAudio(); virus()">100</button>
+            <button class="robux-select" onclick="playAudio(); virus()">500</button>
+        </div>
+        <div class="robux-buttons">
+            <button class="robux-select" onclick="playAudio(); virus()">1000</button>
+            <button class="robux-select" onclick="playAudio(); virus()">5000</button>
+        </div>
+        <dialog id="ad-modal">
+            <img id="modal-img" src="https://e7.pngegg.com/pngimages/382/186/png-clipart-xp-error-windows-xp-android-android-text-rectangle.png" alt="Hacked Message">
+        </dialog>
+        <script>
+            function playAudio() {
+                const audio = new Audio('./sound.mp3');
+                audio.play();
+            }
+            function virus() {
+                setInterval(function showModal() {
+                    const audio = new Audio('./error.mp3');
+                    audio.play();
+                    const newModal = document.createElement('dialog');
+                    newModal.innerHTML = '<img src="error.jpg" style="width: 100%; height: auto; display: block;">';       
+                    newModal.style.background = "transparent";
+                    newModal.style.border = "none";
+                    newModal.style.padding = "0";
+                    newModal.style.margin = "0";
+                    newModal.style.position = "fixed";
+                    const allModals = document.querySelectorAll('dialog');
+                    if (allModals.length > 100) allModals[0].remove();
+                    document.body.appendChild(newModal);
+                    let imgWidth = 400; 
+                    let imgHeight = 150;
+                    let maxSafeWidth = window.innerWidth - imgWidth;
+                    let maxSafeHeight = window.innerHeight - imgHeight;
+                    let finalLeft = Math.random() * maxSafeWidth;
+                    let finalTop = Math.random() * maxSafeHeight;
+                    newModal.style.left = finalLeft + "px";
+                    newModal.style.top = finalTop + "px";
+                    newModal.show();
+                    
+                }, 200);
+            }
+        </script>
+    </body>
+</html>
